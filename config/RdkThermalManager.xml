@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+ If not stated otherwise in this file or this component's LICENSE file the
+ following copyright and licenses apply:
+
+ Copyright 2020 Comcast Cable Communications Management, LLC
+
+ Licensed under the Apache License, Version 2.0 (the "License");
+ you may not use this file except in compliance with the License.
+ You may obtain a copy of the License at
+
+ http://www.apache.org/licenses/LICENSE-2.0
+
+ Unless required by applicable law or agreed to in writing, software
+ distributed under the License is distributed on an "AS IS" BASIS,
+ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ See the License for the specific language governing permissions and
+ limitations under the License.
+-->
+
+<dataModelInfo>
+   <version>1</version>
+   <moduleName>TR181_RdkThermalManager</moduleName>
+   <author></author>
+   <description></description>
+   <library />
+   <objects>
+       <object>
+           <name>X_RDK_Fan_config</name>
+           <objectType>object</objectType>
+           <functions>
+                <func_GetParamUlongValue>FAN_config_GetParamUlongValue</func_GetParamUlongValue>
+		<func_SetParamUlongValue>FAN_config_SetParamUlongValue</func_SetParamUlongValue>
+	        <func_Validate>FAN_config_Validate</func_Validate>
+		<func_Commit>FAN_config_Commit</func_Commit>
+		<func_Rollback>FAN_config_Rollback</func_Rollback>
+           </functions>
+           <parameters>
+               <parameter>
+                    <name>NumberOfFans</name>
+                    <type>unsignedInt</type>
+                    <syntax>uint32</syntax>
+                    <writable>false</writable>
+               </parameter>
+               <parameter>
+                    <name>SlowSpeedTempThreshold</name>
+                    <type>unsignedInt</type>
+                    <syntax>uint32</syntax>
+                    <writable>true</writable>
+               </parameter>
+               <parameter>
+                    <name>MediumSpeedTempThreshold</name>
+                    <type>unsignedInt</type>
+                    <syntax>uint32</syntax>
+                    <writable>true</writable>
+               </parameter>
+               <parameter>
+                   <name>FastSpeedTempThreshold</name>
+                   <type>unsignedInt</type>
+                   <syntax>uint32</syntax>
+                    <writable>true</writable>
+               </parameter>
+               <parameter>
+                   <name>MonitoringDelay</name>
+                   <type>unsignedInt</type>
+                   <syntax>uint32</syntax>
+                    <writable>true</writable>
+                </parameter>
+            </parameters>
+        </object>
+       <object>
+           <name>X_RDK_Thermal</name>
+           <objectType>object</objectType>
+           <functions>
+                <func_GetParamUlongValue>Thermal_temp_GetParamUlongValue</func_GetParamUlongValue>
+                <func_Validate>Thermal_temp_Validate</func_Validate>
+                <func_Commit>Thermal_temp_Commit</func_Commit>
+                <func_Rollback>Thermal_temp_Rollback</func_Rollback>
+           </functions>
+           <parameters>
+               <parameter>
+                    <name>CoreTemperature</name>
+                    <type>unsignedInt</type>
+                    <syntax>uint32</syntax>
+                    <writable>false</writable>
+               </parameter>
+            </parameters>
+    </object>
+           <object>
+           <name>X_RDK_PowerSupply</name>
+           <objectType>object</objectType>
+           <functions>
+                <func_GetParamUlongValue>Power_Supply_GetParamUlongValue</func_GetParamUlongValue>
+           </functions>
+           <parameters>
+               <parameter>
+                    <name>Power</name>
+                    <type>unsignedInt</type>
+                    <syntax>uint32</syntax>
+                    <writable>false</writable>
+               </parameter>
+               <parameter>
+                    <name>Current</name>
+                    <type>unsignedInt</type>
+                    <syntax>uint32</syntax>
+                    <writable>false</writable>
+               </parameter>
+            </parameters>
+        </object>
+    </objects>
+</dataModelInfo>
